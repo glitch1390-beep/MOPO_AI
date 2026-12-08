@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#090909">
-  <title>MOPO AI</title>
+  <title>MOPO x1</title>
+  <meta name="description" content="MOPO x1 — دستیار هوشمند فارسی و انگلیسی">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,6 +31,12 @@
     .composer-wrap{padding-top:10px}.composer{border:1px solid #383838;background:#141414;border-radius:18px;padding:9px;display:flex;align-items:flex-end;gap:8px;box-shadow:0 12px 45px #0008}.composer textarea{flex:1;resize:none;max-height:150px;min-height:44px;background:transparent;border:0;outline:0;color:white;padding:10px;line-height:1.7}.send{width:43px;height:43px;border:0;border-radius:13px;background:var(--orange);color:#17100a;font-size:20px;font-weight:900}.toolrow{display:flex;justify-content:space-between;color:#777;font-size:11px;padding:8px 4px}.toolrow button{background:transparent;border:0;color:#aaa}
     .auth-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,#281508 0%,#090909 50%);z-index:10;display:grid;place-items:center;padding:18px}.auth-card{width:min(420px,100%);background:#111;border:1px solid #333;border-radius:24px;padding:26px;box-shadow:0 25px 100px #000b}.auth-brand{text-align:center;margin-bottom:22px}.auth-brand .logo{margin:auto auto 10px}.auth-brand h2{margin:0;font-size:25px}.auth-brand h2 span{color:var(--orange)}.auth-brand p{color:#999;font-size:13px}.tabs{display:flex;background:#090909;padding:4px;border-radius:12px;margin:18px 0}.tabs button{flex:1;border:0;background:transparent;color:#999;padding:9px;border-radius:9px}.tabs button.active{background:#272019;color:#ff9b35}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:12px;color:#bbb}.field input{width:100%;border:1px solid #333;background:#090909;color:white;border-radius:11px;padding:13px;outline:0}.field input:focus{border-color:var(--orange)}.auth-submit{width:100%;margin-top:12px}.notice{font-size:12px;line-height:1.8;color:#999;text-align:center;margin-top:14px}.status{font-size:12px;color:#ffb16b;min-height:22px;text-align:center;margin-top:9px}
     .modal{position:fixed;inset:0;background:#000b;z-index:8;display:none;place-items:center;padding:18px}.modal.show{display:grid}.modal-card{width:min(440px,100%);background:#131313;border:1px solid #333;border-radius:20px;padding:22px}.modal-card h3{margin:0 0 14px}.modal-card select{width:100%;padding:12px;background:#090909;color:#fff;border:1px solid #333;border-radius:11px;margin:8px 0 15px}.modal-actions{display:flex;gap:9px}.modal-actions button{flex:1}.secondary{background:#242424;color:#eee;border:1px solid #383838;border-radius:12px;padding:11px}
+    .tool-button{min-width:42px;height:42px;border:1px solid #343434;background:#202020;color:#ffad61;border-radius:12px;padding:0 9px}
+    .attachment-preview{display:flex;gap:8px;flex-wrap:wrap;padding:7px 2px}.attachment-preview:empty{display:none}
+    .attachment-thumb{position:relative;width:68px;height:68px;border:1px solid #444;border-radius:10px;overflow:hidden}
+    .attachment-thumb img{width:100%;height:100%;object-fit:cover}.attachment-thumb button{position:absolute;top:2px;left:2px;border:0;border-radius:50%;background:#000c;color:#fff;width:22px;height:22px}
+    .message-actions{display:flex;gap:7px;margin-top:8px}.message-actions button{border:0;background:transparent;color:#aaa;font-size:11px;padding:3px}
+    .sources{border-top:1px solid #333;margin-top:10px;padding-top:8px;font-size:12px}.sources a{display:block;color:#ffad61;direction:ltr;text-align:left;overflow-wrap:anywhere;margin:5px 0}
     .hidden{display:none!important}.mobile-menu{display:none;background:transparent;border:0;color:#fff;font-size:21px}
     @media(max-width:760px){.sidebar{position:fixed;z-index:6;top:0;bottom:0;right:0;transform:translateX(105%);transition:.25s;box-shadow:-20px 0 60px #0008}.sidebar.open{transform:translateX(0)}.mobile-menu{display:block}.topbar{padding:0 13px}.content{padding:18px 13px 12px}.suggestions{grid-template-columns:1fr}.welcome{margin-top:auto}.msg{max-width:96%}.top-title{font-size:14px}}
 
@@ -39,7 +48,7 @@
 <body>
 <div id="authScreen" class="auth-screen">
   <div class="auth-card">
-    <div class="auth-brand"><div class="logo">M</div><h2>MOPO <span>AI</span></h2><p>هم‌صحبت هوشمند تو، با سبک خودت</p></div>
+    <div class="auth-brand"><div class="logo">M</div><h2>MOPO <span>x1</span></h2><p>هم‌صحبت هوشمند تو، با سبک خودت</p></div>
     <div class="tabs"><button id="loginTab" class="active">ورود</button><button id="signupTab">ساخت حساب</button></div>
     <form id="authForm">
       <div class="field"><label for="email">ایمیل</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" required></div>
@@ -53,20 +62,20 @@
 
 <div class="app">
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><div class="logo">M</div><div class="brandname">MOPO <span>AI</span></div></div>
+    <div class="brand"><div class="logo">M</div><div class="brandname">MOPO <span>x1</span></div></div>
     <button class="newchat" id="newChat">＋ گفت‌وگوی جدید</button>
     <div class="section-label">گفت‌وگوهای اخیر</div>
     <div class="history" id="history"><div style="color:#777;padding:10px;font-size:12px">هنوز گفت‌وگویی نداری</div></div>
     <div class="side-bottom">
       <button class="side-action" id="personalityBtn">🎭 سبک گفتگو</button>
-      <button class="side-action" id="imageBtn">🎨 ساخت تصویر</button>
+      <button class="side-action" id="imageBtn">▧ تحلیل تصویر</button>
       <button class="side-action" id="accountBtn">⚙️ حساب کاربری</button>
     </div>
   </aside>
   <main class="main">
-    <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn">☰</button><div class="top-title">گفت‌وگوی هوشمند<small id="quotaLabel">سهمیه روزانه: در انتظار اتصال</small></div></div><div class="top-actions"><span class="pill">نسخه آزمایشی</span><div class="avatar" id="avatar">M</div></div></header>
+    <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn">☰</button><div class="top-title">گفت‌وگوی هوشمند<small id="quotaLabel">سهمیه روزانه: در انتظار اتصال</small></div></div><div class="top-actions"><button class="pill" id="langBtn" type="button">EN</button><span class="pill">MOPO x1</span><div class="avatar" id="avatar">M</div></div></header>
     <section class="content">
-      <div class="welcome" id="welcome"><div class="orb">M</div><h1>سلام! من <span>MOPO AI</span> هستم.</h1><p>اینجا می‌تونی راحت و خودمونی حرف بزنی. سبک گفت‌وگو رو انتخاب کن و از همین‌جا شروع کن.</p>
+      <div class="welcome" id="welcome"><div class="orb">M</div><h1>سلام! من <span>MOPO</span> هستم.</h1><p>اینجا می‌تونی راحت و خودمونی حرف بزنی. سبک گفت‌وگو رو انتخاب کن و از همین‌جا شروع کن.</p>
         <div class="suggestions">
           <button class="suggestion" data-prompt="امروز کمکم کن برنامه‌ریزی کنم"><b>✦ برنامه‌ریزی</b>برای امروز یک برنامه خوب بچین</button>
           <button class="suggestion" data-prompt="یه موضوع جالب برای گپ زدن پیشنهاد بده"><b>☻ گپ دوستانه</b>یه گفت‌وگوی جذاب شروع کنیم</button>
@@ -75,14 +84,26 @@
         </div>
       </div>
       <div class="messages hidden" id="messages"></div>
-      <div class="composer-wrap"><div class="composer"><textarea id="prompt" rows="1" placeholder="پیامت رو برای MOPO بنویس..."></textarea><button class="send" id="sendBtn" aria-label="ارسال">➤</button></div><div class="toolrow"><span id="styleLabel">سبک گفتگو: دوستانه</span><button id="clearBtn">پاک کردن صفحه</button></div></div>
+      <div class="composer-wrap"><div id="attachmentPreview" class="attachment-preview"></div>
+        <div class="composer">
+          <input id="imageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <button class="tool-button" id="attachBtn" type="button" aria-label="پیوست تصویر">＋</button>
+          <textarea id="prompt" rows="1" placeholder="پیامت رو برای MOPO بنویس..."></textarea>
+          <button class="tool-button" id="webBtn" type="button" aria-pressed="false" title="جست‌وجوی وب">⌕ وب</button>
+          <button class="send" id="stopBtn" type="button" hidden aria-label="توقف">■</button>
+          <button class="send" id="sendBtn" aria-label="ارسال">➤</button>
+        </div>
+        <div class="toolrow"><span id="styleLabel">سبک گفتگو: دوستانه</span><span id="usageLabel">تصویر: حداکثر ۳ فایل</span><button id="clearBtn">پاک کردن صفحه</button></div></div>
     </section>
   </main>
 </div>
 
 <div class="modal" id="personalityModal"><div class="modal-card"><h3>🎭 شخصیت MOPO AI</h3><label style="font-size:12px;color:#aaa">سبک پاسخ‌گویی</label><select id="styleSelect"><option value="friendly">دوستانه</option><option value="formal">رسمی</option><option value="humorous">طنزپرداز</option><option value="genius">نابغه</option><option value="brief">کوتاه‌گو</option><option value="programmer">برنامه‌نویس</option><option value="coach">مربی (سبک قبلی)</option></select><div class="modal-actions"><button class="secondary" data-close="personalityModal">انصراف</button><button class="primary" id="saveStyle">ذخیره سبک</button></div></div></div>
-<div class="modal" id="imageModal"><div class="modal-card"><h3>🎨 MOPO Create</h3><p style="color:#aaa;font-size:13px;line-height:1.8">بخش ساخت تصویر آماده طراحی است؛ موتور تولید تصویر هنوز متصل نشده تا هیچ سرویس پولی ناخواسته فعال نشود.</p><div class="field"><label>توضیح تصویر</label><input id="imagePrompt" placeholder="مثلاً یک شهر آینده‌نگر در شب..."></div><div class="status">اتصال موتور تصویر در مرحله بعد انجام می‌شود.</div><div class="modal-actions"><button class="secondary" data-close="imageModal">بستن</button></div></div></div>
-<div class="modal" id="accountModal"><div class="modal-card"><h3>⚙️ حساب کاربری</h3><p id="accountEmail" style="color:#aaa;direction:ltr;text-align:center"></p><p style="font-size:12px;color:#888;line-height:1.8">برای خروج از حساب، دکمه زیر را بزن.</p><button class="secondary" id="logoutBtn" style="width:100%">خروج از حساب</button><div class="modal-actions" style="margin-top:10px"><button class="secondary" data-close="accountModal">بستن</button></div></div></div>
+<div class="modal" id="imageModal"><div class="modal-card"><h3>▧ تحلیل تصویر</h3><p style="color:#aaa;font-size:13px;line-height:1.8">تا ۳ تصویر JPG، PNG یا WebP (حداکثر ۵ مگابایت برای هر تصویر) را از دکمه پیوست در کادر گفتگو ارسال کن تا MOPO آن‌ها را تحلیل کند.</p><div class="modal-actions"><button class="secondary" data-close="imageModal">بستن</button></div></div></div>
+<div class="modal" id="accountModal"><div class="modal-card"><h3>⚙️ حساب کاربری</h3><p id="accountEmail" style="color:#aaa;direction:ltr;text-align:center"></p>
+  <div class="field"><label for="displayName">نام نمایشی</label><input id="displayName" maxlength="60" placeholder="نام شما"></div>
+  <button class="primary" id="saveProfile" style="width:100%">ذخیره پروفایل</button>
+  <p style="font-size:12px;color:#888;line-height:1.8">برای خروج از حساب، دکمه زیر را بزن.</p><button class="secondary" id="logoutBtn" style="width:100%">خروج از حساب</button><div class="modal-actions" style="margin-top:10px"><button class="secondary" data-close="accountModal">بستن</button></div></div></div>
 
 <script src="config.js"></script>
 <script>
@@ -92,16 +113,66 @@
   const supabase = configured && window.supabase ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
   let mode = "login", user = null, currentChat = null, style = localStorage.getItem("mopo-personality") || "friendly";
   if (!["friendly","formal","humorous","genius","brief","programmer","coach"].includes(style)) style = "friendly";
-  let chats = [], conversation = [], sending = false;
+  let chats = [], conversation = [], sending = false, pendingFiles = [], webSearch = false, activeController = null, chatOffset = 0, hasOlderMessages = false, loadingOlder = false;
+  const $imageFiles = document.getElementById("imageFiles");
   const $ = id => document.getElementById(id);
   const authScreen=$("authScreen"), messages=$("messages"), welcome=$("welcome");
-  const styleNames={friendly:"دوستانه",formal:"رسمی",humorous:"طنزپرداز",genius:"نابغه",brief:"کوتاه‌گو",programmer:"برنامه‌نویس",coach:"مربی"};
+  const styleNames={friendly:"دوستانه",formal:"رسمی",humorous:"طنزپرداز",genius:"نابغه",brief:"کوتاه‌گو",programmer:"برنامه‌نویس",coach:"مربی و راهنما"};
+  let uiLang=localStorage.getItem("mopo-language")||"fa";
+  const faText={
+    login:"ورود",signup:"ساخت حساب",email:"ایمیل",password:"رمز عبور",loginGo:"ورود به MOPO x1",signupGo:"ساخت حساب",newChat:"＋ گفت‌وگوی جدید",recent:"گفت‌وگوهای اخیر",style:"🎭 سبک گفتگو",image:"▧ تحلیل تصویر",account:"⚙️ حساب کاربری",chatTitle:"گفت‌وگوی هوشمند",welcome:"سلام! من MOPO هستم.",welcomeDesc:"اینجا می‌تونی راحت و خودمونی حرف بزنی. سبک گفت‌وگو رو انتخاب کن و از همین‌جا شروع کن.",placeholder:"پیامت رو برای MOPO بنویس...",clear:"پاک کردن صفحه",personalityTitle:"🎭 شخصیت MOPO",styleLabel:"سبک پاسخ‌گویی",close:"بستن",logout:"خروج از حساب",imageInfo:"تا ۳ تصویر JPG، PNG یا WebP (حداکثر ۵ مگابایت برای هر تصویر) را از دکمه پیوست در کادر گفتگو ارسال کن تا MOPO آن‌ها را تحلیل کند."
+  };
+  const enText={login:"Sign in",signup:"Create account",email:"Email",password:"Password",loginGo:"Sign in to MOPO x1",signupGo:"Create account",newChat:"＋ New chat",recent:"Recent chats",style:"🎭 Assistant style",image:"▧ Analyze image",account:"⚙️ Account",chatTitle:"AI conversation",welcome:"Hello! I'm MOPO.",welcomeDesc:"Ask a question, explore an idea, or get help with a task.",placeholder:"Message MOPO...",clear:"Clear screen",personalityTitle:"🎭 MOPO personality",styleLabel:"Response style",close:"Close",logout:"Sign out",imageInfo:"Attach up to 3 JPG, PNG, or WebP images (maximum 5 MB each) for MOPO to analyze."};
+  function applyLanguage(){
+    const en=uiLang==="en",t=en?enText:faText;
+    document.documentElement.lang=uiLang;document.documentElement.dir=en?"ltr":"rtl";
+    $("loginTab").textContent=t.login;$("signupTab").textContent=t.signup;
+    document.querySelector('label[for="email"]').textContent=t.email;document.querySelector('label[for="password"]').textContent=t.password;
+    $("authSubmit").textContent=mode==="login"?t.loginGo:t.signupGo;
+    $("newChat").textContent=t.newChat;document.querySelector(".section-label").textContent=t.recent;
+    $("personalityBtn").textContent=t.style;$("imageBtn").textContent=t.image;$("accountBtn").textContent=t.account;
+    document.querySelector(".top-title").childNodes[0].textContent=t.chatTitle;
+    $("welcome").querySelector("h1").textContent=t.welcome;$("welcome").querySelector("p").textContent=t.welcomeDesc;
+    $prompt.placeholder=t.placeholder;$("clearBtn").textContent=t.clear;
+    $("personalityModal").querySelector("h3").textContent=t.personalityTitle;
+    $("imageModal").querySelector("p").textContent=t.imageInfo;
+    $("logoutBtn").textContent=t.logout;
+    document.querySelector('label[for="displayName"]').textContent=en?"Display name":"نام نمایشی";
+    $("saveProfile").textContent=en?"Save profile":"ذخیره پروفایل";
+    const styleOptions=uiLang==="en"?["Friendly","Formal","Humorous","Analytical","Brief","Programmer","Coach"]:["دوستانه","رسمی","طنزپرداز","نابغه","کوتاه‌گو","برنامه‌نویس","مربی و راهنما"];
+    [...$("styleSelect").options].forEach((o,i)=>{if(styleOptions[i])o.textContent=styleOptions[i]});
+    $("styleLabel").textContent=(en?"Style: ":"سبک گفتگو: ")+(en?({friendly:"Friendly",formal:"Formal",humorous:"Humorous",genius:"Analytical",brief:"Brief",programmer:"Programmer",coach:"Coach"}[style]||"Friendly"):(styleNames[style]||styleNames.friendly));
+    $("langBtn").textContent=en?"فا":"EN";
+    $("langBtn").title=en?"Switch to Persian":"Switch to English";
+    document.querySelector(".app").style.direction=en?"ltr":"rtl";
+    document.querySelector(".sidebar").style.borderLeft=en?"0":"1px solid var(--line)";
+    document.querySelector(".sidebar").style.borderRight=en?"1px solid var(--line)":"0";
+    localStorage.setItem("mopo-language",uiLang);
+  }
+  $("langBtn").onclick=()=>{uiLang=uiLang==="fa"?"en":"fa";applyLanguage()};
+
   const $prompt=$("prompt"), $send=$("sendBtn");
+  const $stop=$("stopBtn"), $web=$("webBtn"), $preview=$("attachmentPreview");
+  $("attachBtn").onclick=()=>$imageFiles.click();
+  $("imageBtn").onclick=()=>{$imageFiles.click();closeModal("imageModal")};
+  $imageFiles.onchange=()=>{for(const file of [...$imageFiles.files]){
+    if(pendingFiles.length>=3){alert("حداکثر ۳ تصویر در هر پیام مجاز است.");break}
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("فرمت تصویر باید JPG، PNG یا WebP باشد.");continue}
+    if(file.size>5*1024*1024){alert("حجم هر تصویر باید حداکثر ۵ مگابایت باشد.");continue}
+    pendingFiles.push(file);
+  }$imageFiles.value="";renderPreviews()};
+  function renderPreviews(){ $preview.querySelectorAll("img").forEach(i=>{if(i.src.startsWith("blob:"))URL.revokeObjectURL(i.src)});$preview.innerHTML="";pendingFiles.forEach((f,i)=>{
+    const wrap=document.createElement("div");wrap.className="attachment-thumb";
+    const img=document.createElement("img");img.src=URL.createObjectURL(f);img.alt=f.name;
+    const b=document.createElement("button");b.type="button";b.textContent="×";b.onclick=()=>{pendingFiles.splice(i,1);renderPreviews()};
+    wrap.append(img,b);$preview.append(wrap);
+  }) }
+  $web.onclick=()=>{webSearch=!webSearch;$web.setAttribute("aria-pressed",String(webSearch));$web.style.background=webSearch?"#4a260e":"#202020";$web.textContent=webSearch?"⌕ وب ✓":"⌕ وب"};
   function showModal(id){$(id).classList.add("show")}
   function closeModal(id){$(id).classList.remove("show")}
   function status(text){$("quotaLabel").textContent=text}
   document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
-  function setAuthMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("signupTab").classList.toggle("active",m==="signup");$("authSubmit").textContent=m==="login"?"ورود به MOPO AI":"ساخت حساب رایگان";$("authStatus").textContent=""}
+  function setAuthMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("signupTab").classList.toggle("active",m==="signup");$("authSubmit").textContent=uiLang==="en"?(m==="login"?"Sign in to MOPO x1":"Create account"):(m==="login"?"ورود به MOPO x1":"ساخت حساب رایگان");$("authStatus").textContent=""}
   $("loginTab").onclick=()=>setAuthMode("login"); $("signupTab").onclick=()=>setAuthMode("signup");
 
   function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -137,9 +208,9 @@
   }
   async function enterApp(u){
     user=u;authScreen.classList.add("hidden");$("avatar").textContent=(u.email||"M")[0].toUpperCase();
-    $("accountEmail").textContent=u.email||"";$("styleSelect").value=style;
+    $("accountEmail").textContent=u.email||"";$("displayName").value=u.user_metadata?.display_name||"";$("styleSelect").value=style;
     $("styleLabel").textContent="سبک گفتگو: "+(styleNames[style]||styleNames.friendly);
-    status("حساب فعال · موتور Groq");
+    status("حساب فعال · MOPO x1");
     await loadChats();
   }
   async function init(){
@@ -158,71 +229,163 @@
       const email=$("email").value.trim(),password=$("password").value;
       const result=mode==="signup"?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});
       if(result.error)throw result.error;
-      if(mode==="signup"&&!result.data.session){$("authStatus").textContent="حساب ساخته شد. ایمیلت را برای تأیید بررسی کن.";return}
+      if(mode==="signup"&&!result.data.session){$("authStatus").textContent="حساب ساخته شد. اگر تأیید ایمیل در تنظیمات Supabase فعال باشد، ابتدا ایمیل را تأیید کن.";return}
       if(result.data.user)await enterApp(result.data.user);
     }catch(err){$("authStatus").textContent=err.message||"ورود انجام نشد."}
     finally{$("authSubmit").disabled=false}
   };
   async function loadChats(){
     if(!user||!supabase)return;
-    const {data,error}=await supabase.from("mopo_ai_chats").select("id,title,updated_at").order("updated_at",{ascending:false}).limit(40);
+    const {data,error}=await supabase.from("mopo_ai_chats").select("id,title,updated_at,personality").order("updated_at",{ascending:false}).limit(40);
     if(error){$("history").textContent="خطا در دریافت گفتگوها؛ schema.sql را بررسی کن.";return}
     chats=data||[];renderHistory();
   }
   function renderHistory(){
     const host=$("history");host.innerHTML="";
     if(!chats.length){host.textContent="هنوز گفت‌وگویی نداری";return}
-    chats.forEach(c=>{const b=document.createElement("button");b.textContent=c.title||"گفت‌وگوی جدید";b.className=c.id===currentChat?"active":"";b.onclick=()=>openChat(c.id);host.appendChild(b)});
+    chats.forEach(c=>{const wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:4px;align-items:center";
+      const b=document.createElement("button");b.textContent=c.title||"گفت‌وگوی جدید";b.className=c.id===currentChat?"active":"";b.style.flex="1";b.onclick=()=>openChat(c.id);
+      const rename=document.createElement("button");rename.textContent="✎";rename.title="تغییر نام";rename.style.cssText="width:30px;padding:6px";rename.onclick=async()=>{const title=prompt("نام جدید گفتگو",c.title||"");if(title?.trim()){const {error}=await supabase.from("mopo_ai_chats").update({title:title.trim().slice(0,100)}).eq("id",c.id);if(!error)loadChats();else alert("تغییر نام انجام نشد.")}};
+      const del=document.createElement("button");del.textContent="×";del.title="حذف گفتگو";del.style.cssText="width:30px;padding:6px;color:#f88";del.onclick=async()=>{if(!confirm("این گفتگو و پیام‌های آن حذف شود؟"))return;const {data:messageRows}=await supabase.from("mopo_ai_messages").select("attachments").eq("chat_id",c.id);
+      const paths=(messageRows||[]).flatMap(m=>Array.isArray(m.attachments)?m.attachments.map(a=>a.path).filter(Boolean):[]);
+      if(paths.length){const {error:storageError}=await supabase.storage.from("mopo-private").remove(paths);if(storageError){alert("پاک‌سازی تصاویر گفتگو انجام نشد؛ حذف متوقف شد.");return}}
+      const {error}=await supabase.from("mopo_ai_chats").delete().eq("id",c.id);if(error){alert("حذف گفتگو انجام نشد.");return}if(currentChat===c.id){currentChat=null;conversation=[];messages.innerHTML="";messages.classList.add("hidden");welcome.classList.remove("hidden")}await loadChats()};
+      wrap.append(b,rename,del);host.append(wrap)});
+  }
+  async function renderStoredMessage(m){
+    if(!["user","assistant"].includes(m.role))return null;
+    const row=addMessage(m.role,m.content,false);
+    if(m.role==="user"&&Array.isArray(m.attachments)&&m.attachments.length){
+      const strip=document.createElement("div");strip.className="attachment-preview";
+      for(const file of m.attachments){
+        const {data:signed}=await supabase.storage.from("mopo-private").createSignedUrl(file.path,1800);
+        if(signed?.signedUrl){const im=document.createElement("img");im.src=signed.signedUrl;im.alt=file.name||"تصویر پیوست";im.style.cssText="width:64px;height:64px;object-fit:cover;border-radius:9px";strip.append(im)}
+      }
+      row.querySelector(".bubble").append(strip);
+    }
+    return row;
   }
   async function openChat(id){
     if(sending)return;
-    currentChat=id;renderHistory();messages.innerHTML="";conversation=[];
+    currentChat=id;renderHistory();messages.innerHTML="";conversation=[];chatOffset=0;hasOlderMessages=false;
+    const chatMeta=chats.find(c=>c.id===id);if(chatMeta?.personality&&styleNames[chatMeta.personality]){style=chatMeta.personality;$("styleSelect").value=style;$("styleLabel").textContent="سبک گفتگو: "+styleNames[style]}
     welcome.classList.add("hidden");messages.classList.remove("hidden");$("sidebar").classList.remove("open");
-    const {data,error}=await supabase.from("mopo_ai_messages").select("id,role,content").eq("chat_id",id).order("created_at",{ascending:true}).limit(200);
+    const {data,error,count}=await supabase.from("mopo_ai_messages").select("id,role,content,attachments,created_at",{count:"exact"}).eq("chat_id",id).order("created_at",{ascending:true}).order("id",{ascending:true}).range(Math.max(0,(count||0)-200),Math.max(0,(count||0)-1));
     if(error){addMessage("assistant","بازیابی تاریخچه انجام نشد. اتصال دیتابیس را بررسی کن.");return}
-    (data||[]).forEach(m=>{if(!["user","assistant"].includes(m.role))return;conversation.push({role:m.role,content:m.content});addMessage(m.role,m.content,false)});
+    chatOffset=Math.max(0,(count||0)-200);hasOlderMessages=chatOffset>0;
+    for(const m of (data||[])){conversation.push({role:m.role,content:m.content,hasImages:m.role==="user"&&Array.isArray(m.attachments)&&m.attachments.length>0});await renderStoredMessage(m)}
     messages.scrollTop=messages.scrollHeight;
   }
+  async function loadOlderMessages(){
+    if(!currentChat||!hasOlderMessages||loadingOlder)return;
+    loadingOlder=true;
+    const previousHeight=messages.scrollHeight,previousTop=messages.scrollTop;
+    try{
+      const start=Math.max(0,chatOffset-200),end=chatOffset-1;
+      const {data,error}=await supabase.from("mopo_ai_messages").select("id,role,content,attachments,created_at").eq("chat_id",currentChat).order("created_at",{ascending:true}).order("id",{ascending:true}).range(start,end);
+      if(error)throw error;
+      const rows=data||[],fragment=document.createDocumentFragment(),items=[];
+      for(const m of rows){const row=await renderStoredMessage(m);if(row)fragment.append(row);items.push({role:m.role,content:m.content,hasImages:m.role==="user"&&Array.isArray(m.attachments)&&m.attachments.length>0})}
+      messages.prepend(fragment);conversation.unshift(...items);chatOffset=start;hasOlderMessages=chatOffset>0;
+      messages.scrollTop=messages.scrollHeight-previousHeight+previousTop;
+    }catch{status("بارگذاری پیام‌های قدیمی ناموفق بود")}
+    finally{loadingOlder=false}
+  }
+  messages.addEventListener("scroll",()=>{if(messages.scrollTop<45)loadOlderMessages()});
+  async function uploadImages(files){
+    const uploaded=[],signed=[];
+    for(const file of files){
+      const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+      const objectPath=`${user.id}/${currentChat}/${crypto.randomUUID()}.${ext}`;
+      const {error:upError}=await supabase.storage.from("mopo-private").upload(objectPath,file,{contentType:file.type,upsert:false});
+      if(upError)throw new Error("آپلود امن تصویر انجام نشد. مهاجرت Storage را بررسی کنید.");
+      uploaded.push({path:objectPath,name:file.name,type:file.type,size:file.size});
+      const {data:signedData,error:signedError}=await supabase.storage.from("mopo-private").createSignedUrl(objectPath,3600);
+      if(signedError)throw new Error("ساخت لینک موقت تصویر انجام نشد.");
+      signed.push(signedData.signedUrl.startsWith("http")?signedData.signedUrl:`${cfg.SUPABASE_URL}/storage/v1${signedData.signedUrl}`);
+    }
+    return {uploaded,signed};
+  }
+  async function callAssistant(text, signedImages, regenerate=false){
+    const {data:{session},error:sessionError}=await supabase.auth.getSession();
+    if(sessionError||!session?.access_token)throw new Error("نشست ورود منقضی شده است؛ دوباره وارد شوید.");
+    activeController=new AbortController();
+    const response=await fetch("/.netlify/functions/chat",{
+      method:"POST",signal:activeController.signal,
+      headers:{"Content-Type":"application/json","Authorization":`Bearer ${session.access_token}`},
+      body:JSON.stringify({chatId:currentChat,message:text,personality:style,images:signedImages,webSearch,regenerate})
+    });
+    const payload=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(payload.error||"پاسخ‌گویی انجام نشد.");
+    return payload;
+  }
+  function addAssistantActions(row, text){
+    const actions=document.createElement("div");actions.className="message-actions";
+    const copy=document.createElement("button");copy.type="button";copy.textContent="کپی پاسخ";copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);copy.textContent="کپی شد"}catch{copy.textContent="کپی ممکن نشد"}};
+    const regen=document.createElement("button");regen.type="button";regen.textContent="تولید مجدد";regen.onclick=()=>regenerateAnswer(row);
+    actions.append(copy,regen);row.querySelector(".bubble").append(actions);
+  }
+  async function regenerateAnswer(oldRow){
+    if(sending||!currentChat)return;
+    const lastUser=[...conversation].reverse().find(m=>m.role==="user");
+    if(!lastUser)return;
+    if(lastUser.hasImages){alert("برای تولید مجدد پیام‌های دارای تصویر، تصویر را دوباره پیوست و ارسال کنید.");return}
+    sending=true;$send.disabled=true;$prompt.disabled=true;$stop.hidden=false;
+    let typing=showTyping();
+    try{
+      const payload=await callAssistant(lastUser.content,[],true);
+      if(typing)typing.remove();
+      if(oldRow?.isConnected)oldRow.remove();
+      if(conversation.at(-1)?.role==="assistant")conversation.pop();
+      const answer=String(payload.reply||"پاسخ خالی از موتور دریافت شد.");
+      conversation.push({role:"assistant",content:answer});
+      const row=addMessage("assistant",answer);addAssistantActions(row,answer);
+      if(payload.sources?.length){const box=document.createElement("div");box.className="sources";box.textContent="منابع وب";payload.sources.forEach(src=>{const a=document.createElement("a");a.href=src.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=src.title||src.url;box.append(a)});row.querySelector(".bubble").append(box)}
+    }catch(err){if(typing)typing.remove();const row=addMessage("assistant",err.message||"تولید مجدد ناموفق بود.");addAssistantActions(row,lastUser.content)}
+    finally{activeController=null;sending=false;$send.disabled=false;$stop.hidden=true;$prompt.disabled=false}
+  }
+
   async function send(){
-    const text=$prompt.value.trim();
-    if(!text||!user||!supabase||sending)return;
-    if(text.length>6000){addMessage("assistant","حداکثر طول هر پیام ۶۰۰۰ نویسه است.");return}
-    sending=true;$send.disabled=true;$prompt.disabled=true;$prompt.value="";
-    addMessage("user",text);conversation.push({role:"user",content:text});
+    const text=$prompt.value.trim(), files=[...pendingFiles];
+    if((!text&&!files.length)||!user||!supabase||sending)return;
+    if(text.length>12000){addMessage("assistant","حداکثر طول پیام ۱۲۰۰۰ نویسه است.");return}
+    sending=true;$send.disabled=true;$prompt.disabled=true;$stop.hidden=false;$prompt.value="";
+    const shown=addMessage("user",text||"لطفاً این تصویر را تحلیل کن.");
+    if(files.length){const strip=document.createElement("div");strip.className="attachment-preview";files.forEach(f=>{const im=document.createElement("img");im.src=URL.createObjectURL(f);im.style.cssText="width:64px;height:64px;object-fit:cover;border-radius:9px";strip.append(im)});shown.querySelector(".bubble").append(strip)}
+    pendingFiles=[];renderPreviews();
     let typing=null;
     try{
       if(!currentChat){
-        const {data,error}=await supabase.from("mopo_ai_chats").insert({user_id:user.id,title:text.slice(0,48)}).select("id").single();
+        const {data,error}=await supabase.from("mopo_ai_chats").insert({user_id:user.id,title:(text||"تحلیل تصویر").slice(0,48),personality:style}).select("id").single();
         if(error)throw error;currentChat=data.id;
       }
-      const {error:saveError}=await supabase.from("mopo_ai_messages").insert({chat_id:currentChat,user_id:user.id,role:"user",content:text});
+      const {uploaded,signed}=await uploadImages(files);
+      const {error:saveError}=await supabase.from("mopo_ai_messages").insert({chat_id:currentChat,user_id:user.id,role:"user",content:text,attachments:uploaded});
       if(saveError)throw saveError;
-      const {data:{session},error:sessionError}=await supabase.auth.getSession();
-      if(sessionError||!session?.access_token)throw new Error("نشست ورود منقضی شده است؛ دوباره وارد شوید.");
+      conversation.push({role:"user",content:text});
       typing=showTyping();
-      const response=await fetch("/.netlify/functions/chat",{
-        method:"POST",
-        headers:{"Content-Type":"application/json","Authorization":`Bearer ${session.access_token}`},
-        body:JSON.stringify({chatId:currentChat,message:text,personality:style,history:conversation.slice(-30)})
-      });
-      const payload=await response.json().catch(()=>({}));
-      if(!response.ok)throw new Error(payload.error||"پاسخ‌گویی انجام نشد.");
+      const payload=await callAssistant(text,signed);
       if(typing)typing.remove();
       const answer=String(payload.reply||"پاسخ خالی از موتور دریافت شد.");
-      const {error:assistantSaveError}=await supabase.from("mopo_ai_messages").insert({chat_id:currentChat,user_id:user.id,role:"assistant",content:answer});
-      if(assistantSaveError)throw new Error("پاسخ دریافت شد اما ذخیره آن در تاریخچه انجام نشد: "+assistantSaveError.message);
-      conversation.push({role:"assistant",content:answer});addMessage("assistant",answer);
-      await supabase.from("mopo_ai_chats").update({updated_at:new Date().toISOString()}).eq("id",currentChat);
-      status("حساب فعال · Groq · مدل gpt-oss-20b");
+      conversation.push({role:"assistant",content:answer});
+      const answerRow=addMessage("assistant",answer);addAssistantActions(answerRow,answer);
+      if(payload.sources?.length){const box=document.createElement("div");box.className="sources";box.textContent="منابع وب";
+        payload.sources.forEach(src=>{const a=document.createElement("a");a.href=src.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=src.title||src.url;box.append(a)});answerRow.querySelector(".bubble").append(box)}
+      $("usageLabel").textContent=Number.isFinite(payload.remainingDaily)?`باقی‌مانده امروز: ${payload.remainingDaily}`:"";
+      await supabase.from("mopo_ai_chats").update({updated_at:new Date().toISOString(),personality:style}).eq("id",currentChat);
+      status("حساب فعال · MOPO x1");
       await loadChats();
     }catch(err){
       if(typing)typing.remove();
-      addMessage("assistant",err.message||"خطای نامشخص رخ داد.");
+      const errorRow=addMessage("assistant",err.name==="AbortError"?"تولید پاسخ متوقف شد.":(err.message||"خطای نامشخص رخ داد."));
+      if(err.name!=="AbortError"&&conversation.some(m=>m.role==="user")&&![...conversation].reverse().find(m=>m.role==="user").hasImages)addAssistantActions(errorRow,[...conversation].reverse().find(m=>m.role==="user").content);
       status("خطا در پاسخ‌گویی");
+      await loadChats();
     }finally{
-      sending=false;$send.disabled=false;$prompt.disabled=false;$prompt.focus();
+      activeController=null;sending=false;$send.disabled=false;$stop.hidden=true;$prompt.disabled=false;$prompt.focus();
     }
   }
+  $stop.onclick=()=>{if(activeController)activeController.abort()};
   $send.onclick=send;
   $prompt.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
   document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{$prompt.value=b.dataset.prompt;$prompt.focus()});
@@ -235,11 +398,22 @@
   $("imageBtn").onclick=()=>showModal("imageModal");
   $("accountBtn").onclick=()=>showModal("accountModal");
   $("saveStyle").onclick=()=>{
-    style=$("styleSelect").value;localStorage.setItem("mopo-personality",style);
+    style=$("styleSelect").value;localStorage.setItem("mopo-personality",style);if(currentChat&&supabase)supabase.from("mopo_ai_chats").update({personality:style}).eq("id",currentChat);
     $("styleLabel").textContent="سبک گفتگو: "+styleNames[style];closeModal("personalityModal");
+  };
+  $("saveProfile").onclick=async()=>{
+    if(!supabase||!user)return;
+    const name=$("displayName").value.trim();
+    if(name.length>60){alert("نام نمایشی حداکثر ۶۰ نویسه است.");return}
+    $("saveProfile").disabled=true;
+    try{const {data,error}=await supabase.auth.updateUser({data:{display_name:name}});if(error)throw error;user=data.user;$("saveProfile").textContent="ذخیره شد";setTimeout(()=>{$("saveProfile").textContent=uiLang==="en"?"Save profile":"ذخیره پروفایل"},1600)}
+    catch{alert("ذخیره پروفایل انجام نشد. دوباره تلاش کنید.")}
+    finally{$("saveProfile").disabled=false}
   };
   $("logoutBtn").onclick=async()=>{if(supabase)await supabase.auth.signOut();closeModal("accountModal")};
   $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+  applyLanguage();
+  if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
   init();
 })();
 </script>

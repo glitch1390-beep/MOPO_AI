@@ -1,1 +1,4 @@
-.env\n.netlify\nnode_modules\n.DS_Store\n
+.env
+.netlify/
+node_modules/
+.DS_Store
